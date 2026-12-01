@@ -30,3 +30,4 @@
   - Plus de diversité dans les skills
   - Plus de choses à la fin
   - Plus de méchanique unique (ex: mini jeu de peche pour améliorer les gains)
+  - Mise en ligne
