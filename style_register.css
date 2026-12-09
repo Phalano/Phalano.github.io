@@ -1,0 +1,53 @@
+/* COULEUR : */
+:root {
+  --bg: #e8ebe2;        /* fond de la page */
+  --panel: #f5f6f1;     /* fond des panneaux */
+  --ink: #2a2420;       /* texte */
+  --mute: #6f6a60;      /* texte secondaire */
+  --line: #b9bdb0;      /* bordures et lignes */
+  --accent: #b4531f;    /* compétences acquises */
+  --spore: #8a3b62;     /* achats, boutons, chiffres */
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1417;
+    --panel: #251c20;
+    --ink: #eadfcd;
+    --mute: #a0958a;
+    --line: #4a3a40;
+    --accent: #e8a24f;
+    --spore: #d98aa8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1417;
+  --panel: #251c20;
+  --ink: #eadfcd;
+  --mute: #a0958a;
+  --line: #4a3a40;
+  --accent: #e8a24f;
+  --spore: #d98aa8;
+}
+
+/* PAGE: */
+body{
+    padding: 50px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 50px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+.form-group{
+    margin-bottom: 30px;
+}
