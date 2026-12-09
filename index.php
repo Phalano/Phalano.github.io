@@ -38,6 +38,16 @@
                 }
             } else {
                 require_once "data_base.php";
+                $sql = "INSERT INTO users (full_name, email, password) VALUES ( ?, ?, ? )";
+                $stmt =  mysqli_stat_init($conn);
+                $preparestmt =  mysqli_stat_perpare($stmt, $sql);
+                if ($preparestmt){
+                    mysqli_stmt_bind_param($stmt, "sss", $fullname, $email, $passwordHash);
+                    mysqli_stat_execute($stmt);
+                    echo "<div class='alert alert-success'>You are registered</div>";
+                } else {
+                    die("Something went wrong");
+                }
             }
         }
         ?>
