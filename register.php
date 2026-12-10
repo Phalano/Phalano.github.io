@@ -12,25 +12,24 @@
     <div class="container">
         <?php
         if(isset($_POST["submit"])){
-            $pseudo = $_POST["pseudo"];
-            $email = $_POST["email"];
-            $password = $_POST["password"];
-            $repeat_password = $_POST["repeat_password"];
+            $pseudo = trim($_POST["pseudo"] ?? "");
+            $email = trim($_POST["email"] ?? "");
+            $password = $_POST["password"] ?? "";
+            $repeat_password = $_POST["repeat_password"] ?? "";
             
             $password_hash = password_hash($password, PASSWORD_DEFAULT);
-
-            $errors = array();
+            $errors = [];
             if(empty($pseudo) || empty($email) || empty($password) || empty($repeat_password)){
-                array_push($errors, "Tout doit etre rempli");
+                $errors[] = "Tout doit etre rempli";
             }
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                array_push($errors,"Email invalid");
+                $errors[] = "Email invalid";
             }
             if (strlen($password) < 8) {
-                array_push($errors,"Mot de passe trop cours");
+                $errors[] = "Mot de passe trop cours";
             }
             if ($password !== $repeat_password) {
-                array_push($errors,"Mot de passe different (fait un effor stp");
+                $errors[] = "Mot de passe different (fait un effor stp)";
             }
             if (count($errors) > 0) {
                 foreach ($errors as $error) {
@@ -38,15 +37,30 @@
                 }
             } else {
                 require_once "data_base.php";
-                $sql = "INSERT INTO users (full_name, email, password) VALUES ( ?, ?, ? )";
-                $stmt =  mysqli_stat_init($conn);
-                $preparestmt =  mysqli_stat_perpare($stmt, $sql);
-                if ($preparestmt){
-                    mysqli_stmt_bind_param($stmt, "sss", $fullname, $email, $passwordHash);
-                    mysqli_stat_execute($stmt);
-                    echo "<div class='alert alert-success'>You are registered</div>";
-                } else {
-                    die("Something went wrong");
+                $check = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
+                mysqli_stmt_bind_param($check, "s", $email);
+                mysqli_stmt_execute($check);
+                mysqli_stmt_store_result($check);
+                if (mysqli_stmt_num_rows($check) > 0){
+                    $errors[] = "Cet email est déja utilisé.";    
+                }
+                mysqli_stmt_close($check);
+            }
+            if(count($error) > 0){
+                $sql = "INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)";
+                $stmt = mysqli_stmt_init($conn);
+                
+                if(mysqli_stmt_prepare($stmt, $sql)){
+                    mysqli_stmt_bind_param($stmt, "sss", $email, $password_hash);
+                    if(mysqli_stmt_execute($stmt)){
+                        echo "<div class='aler alert-success'>Compte créé avec succès <a href='login.php'>Se connecter</a></div>"
+                        $pseudo = $email = "";
+                    } else{
+                        echo "<div class='alert alert-danger'>Erreur creation de compte.</div>";
+                    }
+                    mysqli_stmt_close($stmt);
+                } else{
+                    die("Une erreur est survenue");
                 }
             }
         }
@@ -68,5 +82,7 @@
                 <input type="submit" class="btn btn-primary" value="Register" name="submit">
             </div>
         </form>
+        <div><p>Deja inscrit ? <a href="login.php">Se connecter</a></p></div>
     </div>
-</body>
+</body> 
+</html>
