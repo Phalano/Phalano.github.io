@@ -1,12 +1,11 @@
-<?php 
+<?php
+$host     = "localhost";
+$user     = "root";
+$password = "root";
+$database = "login_register";
 
-$hostName = "localhost";
-$dbUser = "root";
-$dbPassword = "password";
-$dbName = "login_register";
-$conn = mysqli_connect($hostName, $dbUser, $dbPassword, $dbName);
+$conn = mysqli_connect($host, $user, $password, $database);
+
 if (!$conn) {
-    die("Quelque chose ne fonctionne pas". mysqli_connect_error());
+    die("Connexion impossible : " . mysqli_connect_error());
 }
-
-?>
