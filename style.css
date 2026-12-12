@@ -2,6 +2,7 @@
    STYLE.CSS
    Sommaire : 1. Couleurs  2. Base  3. En-tête  4. Bouton principal
               5. Arbre  6. Compétences  7. Casino  8. Mécaniques  9. Pied de page
+              10. Connexion / inscription  11. Classement
    ========================================================================== */
 
 
@@ -264,6 +265,110 @@ h1 { margin: 0; font: 700 1.6rem/1 Fraunces, Georgia, serif; }
 /* ===== 9. Pied de page ================================================== */
 
 footer { display: flex; gap: .75rem; margin-top: 1rem; }
+
+/* ===== 10. Connexion / inscription ====================================== */
+
+a { color: var(--spore); }
+a.ghost { display: inline-block; text-decoration: none; }
+
+.auth-card {
+  max-width: 26rem;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.auth-card h2 { margin: 0 0 1rem; font: 700 1.3rem Fraunces, Georgia, serif; }
+.auth-card p { margin: 1rem 0 0; color: var(--mute); font-size: .9rem; }
+
+.field { margin-bottom: .9rem; }
+
+.field input {
+  width: 100%;
+  padding: .6rem .8rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.primary {
+  width: 100%;
+  padding: .8rem 1.5rem;
+  background: var(--spore);
+  color: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  font: 700 1.05rem Fraunces, Georgia, serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.primary:active { transform: scale(.97); }
+
+:is(.field input, .primary, a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.alert {
+  margin-bottom: .9rem;
+  padding: .6rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .9rem;
+}
+.alert.error {
+  border-color: #b3261e;
+  background: color-mix(in srgb, #b3261e 14%, var(--bg));
+}
+.alert.success {
+  border-color: #2e7d4f;
+  background: color-mix(in srgb, #2e7d4f 14%, var(--bg));
+}
+
+
+/* ===== 11. Classement ==================================================== */
+
+.board-wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+.board { width: 100%; border-collapse: collapse; }
+
+.board th,
+.board td {
+  padding: .55rem .6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.board tr:last-child td { border-bottom: 0; }
+
+.board th {
+  color: var(--mute);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.board th:last-child,
+.board td:last-child { text-align: right; }
+
+.board .rank { width: 3.5rem; color: var(--accent); font: 700 1rem Fraunces, Georgia, serif; }
+.board .units { color: var(--spore); font-weight: 600; }
+.board tr.me { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+
+.board-empty { margin: 0; color: var(--mute); }
+
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
