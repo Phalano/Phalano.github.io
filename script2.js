@@ -15,7 +15,9 @@
 
 /* 1. REGLAGE*/
 
-const SAVE_KEY = 'save';
+const SAVE_URL = 'save.php';
+const LOGOUT_URL = 'logout.php';
+const LOGIN_URL = 'login.php';
 const OFFLINE_MAX_SECONDS = 28800;
 const CONFIRM_DELAY_MS = 3000;
 const MAX_WIN_CHANCE = 1;
@@ -49,6 +51,7 @@ function newGameState(){
 }
 
 let state = newGameState();
+let loaded = false;
 
 
 /* 3. INITIALISATION SKILLS*/
@@ -607,35 +610,82 @@ function startGameLoop(){
 
 /* 11. SAUVEGARDE, BOUTON ET DEMARRAGE */
 
-function save(){
-    try {
-        state.saved = Date.now();
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    } catch (error) {console.error(error)}
+function goToLogin(){
+    loaded = false;
+    window.location.href = LOGIN_URL;
 }
 
-function load(){
-    try{
-        const raw = localStorage.getItem(SAVE_KEY);
-        if(!raw) return;
-        const saved = JSON.parse(raw);
+async function save(){
+    if(!loaded){
+        return false;
+    }
+    try {
+        state.saved = Date.now();
+        const response = await fetch(SAVE_URL, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(state),
+            credentials: 'same-origin',
+            keepalive: true,
+        });
+        if(response.status === 401){
+            goToLogin();
+            return false;
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error);
+        return false;
+    }
+}
+
+async function load(){
+    const response = await fetch(SAVE_URL, {credentials: 'same-origin', cache: 'no-store'});
+    if(response.status === 401){
+        goToLogin();
+        return false;
+    }
+    if(!response.ok){
+        throw new Error(`Chargement impossible (${response.status})`);
+    }
+
+    const {save: saved, now} = await response.json();
+    if(saved){
         state = { ...state, ...saved, owned: {root: true, ...saved.owned}};
 
-        const secondsAway = Math.min((Date.now() - saved.saved) / 1000, OFFLINE_MAX_SECONDS);
+        const secondsAway = Math.min(Math.max((now - saved.saved) / 1000, 0), OFFLINE_MAX_SECONDS);
         const gain = computeStats().perSecond * secondsAway;
         if(gain >= 1){
             state.unites += gain;
             $('msg').textContent = `Vous avez gagné: +${formatNumber(gain)} unités.`;
         }
-    } catch(error){/* sauvegarde illisible*/}
+    }
+    return true;
+}
+
+async function logout(){
+    await save();
+    loaded = false;
+    try {
+        await fetch(LOGOUT_URL, {method: 'POST', credentials: 'same-origin'});
+    } catch (error) {
+        console.error(error);
+    }
+    window.location.href = LOGIN_URL;
 }
 
 function setupButtons(){
     setupGatherButton();
 
-    $('save').onclick = () => {
-        save();
-        $('msg').textContent = 'Partie sauvegardée.';
+    $('save').onclick = async () => {
+        const ok = await save();
+        $('msg').textContent = ok ? 'Partie sauvegardée.' : 'Échec de la sauvegarde.';
+    };
+
+    $('deco').onclick = logout;
+
+    $('lb').onclick = () => {
+        window.location.href = 'classement.php';
     };
 
     const status = document.createElement('span');
@@ -661,11 +711,22 @@ function setupButtons(){
     };
 }
 
-prepareSkills();
-validateSkills();
-buildTree();
-buildCasino();
-setupButtons();
-load();
-render();
-startGameLoop();
+async function start(){
+    prepareSkills();
+    validateSkills();
+    buildTree();
+    buildCasino();
+    setupButtons();
+
+    try {
+        loaded = await load();
+    } catch (error) {
+        console.error(error);
+        $('msg').textContent = 'Sauvegarde introuvable : la progression ne sera pas enregistrée.';
+    }
+
+    render();
+    startGameLoop();
+}
+
+start();
