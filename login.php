@@ -1,8 +1,7 @@
 <?php
-session_start();
-require_once "data_base.php";
+require_once __DIR__ . "/auth.php";
 
-if (isset($_SESSION["user_id"])) {
+if (current_user()) {
     header("Location: index.php");
     exit;
 }
@@ -26,8 +25,9 @@ if (isset($_POST["login"])) {
 
         if ($user && password_verify($password, $user["password"])) {
             session_regenerate_id(true);
-            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["user_id"] = (int) $user["id"];
             $_SESSION["pseudo"] = $user["pseudo"];
+            remember_user((int) $user["id"], $user["password"]);
             header("Location: index.php");
             exit;
         }
@@ -39,32 +39,35 @@ if (isset($_POST["login"])) {
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="style_register.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connexion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <?php foreach ($errors as $error): ?>
-            <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-        <?php endforeach; ?>
-
-        <form action="login.php" method="post">
-            <div class="form-group">
-                <input type="email" class="form-control" name="email" placeholder="Email"
-                       value="<?= htmlspecialchars($email) ?>">
-            </div>
-            <div class="form-group">
-                <input type="password" class="form-control" name="password" placeholder="Mot de passe">
-            </div>
-            <div class="form-btn">
-                <input type="submit" class="btn btn-primary" value="Se connecter" name="login">
-            </div>
-        </form>
-        <div><p>Pas encore de compte ? <a href="register.php">Créer un compte</a></p></div>
-    </div>
+<header>
+  <h1>Skill Tree</h1>
+</header>
+<main>
+  <div class="auth-card">
+    <h2>Connexion</h2>
+    <?php
+    foreach ($errors as $error) {
+        echo '<div class="alert error">' . htmlspecialchars($error) . '</div>';
+    }
+    ?>
+    <form action="login.php" method="post">
+      <div class="field">
+        <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($email) ?>">
+      </div>
+      <div class="field">
+        <input type="password" name="password" placeholder="Mot de passe">
+      </div>
+      <button class="primary" type="submit" name="login">Se connecter</button>
+    </form>
+    <p>Pas encore de compte ? <a href="register.php">Créer un compte</a></p>
+  </div>
+</main>
 </body>
 </html>
