@@ -19,12 +19,24 @@
       - L'effet
     - La génération passive
       - En ligne et hors ligne
+  - Mise en place de la page de connexion
+  - Mise en place de la création de compte
+  - Mise en place du leaderboard
+  - Utilisation de cookies pour garder la connexion
+  - Cryptage du fichier de sauvegarde  
 
 ## Organisation du projet
   - script2.js contient la structure du jeu (avec les outils, régles, affichage, etc...)
   - skills2.js contient les compétences dans l'arbre et leurs effets
   - style.css contient le style de la page
-  - index.html est la page de base du projet
+  - index.php est la page de base du jeu
+  - data_base.php 
+  - login.php 
+  - auth.php 
+  - logout.php 
+  - save.php 
+  - save.json 
+  - register.php 
 
 ## Ce qu'il y a à rajouter
   - Plus de diversité dans les skills
