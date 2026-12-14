@@ -5,20 +5,20 @@
 ## Ce qui a été ajouté:
   -Le systeme de sauvegarde de la session
   -L'arbre de compétences :
-    - Les regles de bases
-    - Le système de casino
-    - L'affichage
-    - Les statistiques
-    - Le système d'achat
-    - Le système de compétences
-    - Le casino :
-      - La roulette 
-      - Le pile ou face
-    - Le boost :
-      - L'apparition et disparition
-      - L'effet
-    - La génération passive :
-      - En ligne et hors ligne
+  -  - Les regles de bases
+  -  - Le système de casino
+  -  - L'affichage
+  -  - Les statistiques
+  -  - Le système d'achat
+  -  - Le système de compétences
+  -  - Le casino :
+  -  -  - La roulette 
+  -  -  - Le pile ou face
+  -  - Le boost :
+  -  -  - L'apparition et disparition
+  -  -  - L'effet
+  -  - La génération passive :
+  -  -  - En ligne et hors ligne
   - Mise en place de la page de connexion
   - Mise en place de la création de compte
   - Mise en place du leaderboard
