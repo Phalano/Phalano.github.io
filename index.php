@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+<?php
+require_once __DIR__ . "/auth.php";
+require_login();
+?><!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -25,10 +28,12 @@
   <footer>
     <button class="ghost" id="save">Sauvegarder</button>
     <button class="ghost" id="reset">Réinitialiser</button>
+    <button class="ghost" id="deco">Deconnéxion</button>
+    <button class="ghost" id="lb">Classement</button>
   </footer>
 </main>
 <!-- Ordre important : les données (skills.js) avant le moteur (script.js) -->
-<script src="skills.js"></script>
-<script src="script.js"></script>
+<script src="skills2.js"></script>
+<script src="script2.js"></script>
 </body>
 </html>
