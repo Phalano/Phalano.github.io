@@ -33,6 +33,7 @@
 ├── README.md         # Documentation du projet
 ├── private_data/     # Fichiers de sauvegarde et clés de cryptage
 │   ├── .htaccess     # Empeche l'accès de save.json aux utilisateurs
+│   ├── login_register.sql # Contient la database du projet 
 │   ├── save.json     # Contient la sauvegarde de chaque compte
 │   └── secret.key    # Clé de cryptage
 ├── auth.php          # Authentification pour se connecter
